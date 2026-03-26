@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CryptoPulse — Analyse · Trading · Parrainage</title>
+<meta name="description" content="Blog crypto francophone : analyses Bitcoin, guides trading, stratégies pour débutants et pros. Trader via PrimeXBT.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#f7c948;
+  --orange:#ff6b2b;
+  --purple:#7c3aed;
+  --dark:#0a0a0f;
+  --card:#13131f;
+  --border:rgba(124,58,237,0.25);
+  --text:#e8e6ff;
+  --muted:#8880aa;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--dark);color:var(--text);min-height:100vh;overflow-x:hidden}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(10,10,15,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0.9rem 2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.75rem}
+.logo{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;background:linear-gradient(90deg,var(--gold),var(--orange));-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-decoration:none}
+.nav-links{display:flex;gap:1.5rem;flex-wrap:wrap}
+.nav-links a{font-size:0.82rem;color:var(--muted);text-decoration:none;letter-spacing:1px;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{background:linear-gradient(135deg,var(--purple),var(--orange));color:#fff;border:none;padding:0.5rem 1.2rem;border-radius:8px;font-size:0.8rem;font-weight:500;cursor:pointer;text-decoration:none;transition:opacity .2s}
+.nav-cta:hover{opacity:0.85}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#0a0a0f 0%,#12082a 50%,#0a0a0f 100%);padding:5rem 2rem 4rem;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-100px;left:50%;transform:translateX(-50%);width:800px;height:400px;background:radial-gradient(ellipse,rgba(124,58,237,0.18) 0%,transparent 70%);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:-100px;left:50%;transform:translateX(-50%);width:600px;height:300px;background:radial-gradient(ellipse,rgba(247,201,72,0.06) 0%,transparent 70%);pointer-events:none}
+.hero-badge{display:inline-block;background:rgba(124,58,237,0.15);border:1px solid var(--border);color:#c4b5fd;font-size:0.72rem;padding:5px 14px;border-radius:20px;letter-spacing:2px;text-transform:uppercase;margin-bottom:1.5rem}
+.hero h1{font-family:'Syne',sans-serif;font-size:clamp(2.2rem,6vw,4rem);font-weight:800;line-height:1.05;letter-spacing:-2px;margin-bottom:1.5rem}
+.hero h1 span{background:linear-gradient(90deg,var(--gold),var(--orange));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:var(--muted);font-size:1.05rem;max-width:540px;margin:0 auto 2.5rem;line-height:1.7}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:linear-gradient(135deg,var(--purple),var(--orange));color:#fff;border:none;padding:0.8rem 2rem;border-radius:10px;font-size:0.9rem;font-weight:500;cursor:pointer;text-decoration:none;transition:transform .2s,opacity .2s;display:inline-block}
+.btn-primary:hover{transform:translateY(-2px);opacity:0.9}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border);padding:0.8rem 2rem;border-radius:10px;font-size:0.9rem;cursor:pointer;text-decoration:none;transition:background .2s,transform .2s;display:inline-block}
+.btn-ghost:hover{background:rgba(124,58,237,0.1);transform:translateY(-2px)}
+.stats{display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;margin-top:3rem;padding-top:2rem;border-top:1px solid var(--border)}
+.stat{text-align:center}
+.stat-num{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;background:linear-gradient(90deg,var(--gold),var(--orange));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.stat-label{font-size:0.75rem;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+
+/* TICKER */
+.ticker{background:#13131f;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:0.7rem 0;overflow:hidden;white-space:nowrap}
+.ticker-wrap{display:inline-flex;gap:3rem;animation:ticker 30s linear infinite}
+.ticker-wrap:hover{animation-play-state:paused}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tick{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.82rem}
+.tick-name{color:var(--muted);font-weight:500}
+.tick-price{color:var(--text);font-weight:500}
+.up{color:#22c55e;font-size:0.75rem}
+.down{color:#ef4444;font-size:0.75rem}
+
+/* SECTIONS */
+section{padding:4rem 2rem;max-width:1100px;margin:0 auto}
+.section-label{display:flex;align-items:center;gap:0.75rem;margin-bottom:2rem}
+.section-label::before{content:'';display:block;width:3px;height:1.3em;background:linear-gradient(180deg,var(--gold),var(--orange));border-radius:2px;flex-shrink:0}
+.section-label h2{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800}
+
+/* ARTICLES GRID */
+.grid{display:grid;gap:1.25rem}
+.grid-3{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.grid-2{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.5rem;transition:border-color .25s,transform .25s;cursor:pointer;text-decoration:none;display:block;color:inherit}
+.card:hover{border-color:rgba(124,58,237,0.55);transform:translateY(-3px)}
+.card-tag{font-size:0.7rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--orange);font-weight:500;margin-bottom:0.6rem}
+.card h3{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;line-height:1.3;margin-bottom:0.6rem}
+.card p{font-size:0.875rem;color:var(--muted);line-height:1.65}
+.card-footer{display:flex;align-items:center;gap:0.5rem;margin-top:1rem;font-size:0.75rem;color:var(--muted)}
+.dot{width:3px;height:3px;background:var(--muted);border-radius:50%;display:inline-block}
+.card-featured{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;padding:2rem}
+@media(max-width:650px){.card-featured{grid-template-columns:1fr}}
+.feat-badge{display:inline-block;background:linear-gradient(90deg,var(--gold),var(--orange));color:#0a0a0f;font-size:0.65rem;font-weight:700;padding:4px 12px;border-radius:20px;letter-spacing:1px;text-transform:uppercase;margin-bottom:1rem}
+.card-featured h3{font-size:1.7rem;margin-bottom:0.75rem}
+.card-featured p{font-size:0.95rem}
+
+/* MINI CHART */
+.mini-chart{background:#0a0a0f;border-radius:10px;padding:1rem;height:160px;display:flex;align-items:flex-end;justify-content:space-between;gap:5px;border:1px solid rgba(255,255,255,0.05)}
+.bar{background:linear-gradient(180deg,var(--purple),rgba(124,58,237,0.15));border-radius:4px 4px 0 0;width:100%;transition:opacity .2s}
+.bar:hover{opacity:0.7}
+.chart-label{font-size:0.7rem;color:var(--muted);text-align:center;margin-top:0.5rem}
+
+/* PROMO BOX */
+.promo-section{background:linear-gradient(135deg,rgba(124,58,237,0.12),rgba(247,201,72,0.06));border:1px solid rgba(247,201,72,0.18);border-radius:16px;padding:3rem 2rem;text-align:center;margin:0 2rem 4rem}
+.promo-section h2{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;margin-bottom:0.75rem}
+.promo-section h2 span{background:linear-gradient(90deg,var(--gold),var(--orange));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.promo-section p{color:var(--muted);font-size:0.95rem;max-width:480px;margin:0 auto 1.5rem;line-height:1.7}
+.pills{display:flex;gap:0.5rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.5rem}
+.pill{background:rgba(124,58,237,0.12);border:1px solid var(--border);color:#c4b5fd;font-size:0.72rem;padding:5px 12px;border-radius:20px;letter-spacing:0.5px}
+.reflink{font-size:0.75rem;color:var(--muted);margin-top:0.75rem;display:block}
+
+/* NEWSLETTER */
+.newsletter{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2.5rem;text-align:center}
+.newsletter h3{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800;margin-bottom:0.5rem}
+.newsletter p{color:var(--muted);font-size:0.875rem;margin-bottom:1.5rem}
+.email-form{display:flex;gap:0.75rem;max-width:400px;margin:0 auto;flex-wrap:wrap;justify-content:center}
+.email-form input{flex:1;min-width:220px;background:#0a0a0f;border:1px solid var(--border);color:var(--text);padding:0.65rem 1rem;border-radius:8px;font-size:0.875rem;outline:none;transition:border-color .2s}
+.email-form input:focus{border-color:rgba(124,58,237,0.55)}
+.email-form input::placeholder{color:var(--muted)}
+
+/* DISCLAIMER */
+.disclaimer{background:rgba(239,68,68,0.06);border:1px solid rgba(239,68,68,0.2);border-radius:10px;padding:1rem 1.5rem;font-size:0.78rem;color:var(--muted);line-height:1.6;text-align:center;max-width:1100px;margin:0 auto 2rem;padding-left:2rem;padding-right:2rem}
+.disclaimer strong{color:#f87171}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:2rem;text-align:center}
+footer p{font-size:0.78rem;color:var(--muted);line-height:1.8}
+footer a{color:var(--gold);text-decoration:none}
+footer a:hover{text-decoration:underline}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.animate{opacity:0;animation:fadeUp 0.6s ease forwards}
+.delay-1{animation-delay:0.1s}
+.delay-2{animation-delay:0.2s}
+.delay-3{animation-delay:0.3s}
+.delay-4{animation-delay:0.4s}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  nav{padding:0.75rem 1rem}
+  .hero{padding:3.5rem 1rem 3rem}
+  section{padding:3rem 1rem}
+  .promo-section{margin:0 1rem 3rem;padding:2rem 1rem}
+  .card-featured{padding:1.25rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">Crypto<span style="-webkit-text-fill-color:var(--gold)">Pulse</span></a>
+  <div class="nav-links">
+    <a href="#articles">Articles</a>
+    <a href="#debutant">Débuter</a>
+    <a href="#analyse">Analyse</a>
+    <a href="#parrainage">Parrainage</a>
+  </div>
+  <a href="https://ref.primexbt.direct/161932" target="_blank" class="nav-cta">Trader maintenant</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge animate">Blog Crypto Francophone #1</div>
+  <h1 class="animate delay-1">Le Bitcoin et les cryptos<br><span>expliqués simplement</span></h1>
+  <p class="animate delay-2">Analyses de marché, guides pratiques et stratégies de trading — pour débutants comme pour traders expérimentés.</p>
+  <div class="hero-btns animate delay-3">
+    <a href="#articles" class="btn-primary">Lire les articles</a>
+    <a href="https://ref.primexbt.direct/161932" target="_blank" class="btn-ghost">Commencer à trader</a>
+  </div>
+  <div class="stats animate delay-4">
+    <div class="stat"><div class="stat-num">50+</div><div class="stat-label">Articles</div></div>
+    <div class="stat"><div class="stat-num">10K+</div><div class="stat-label">Lecteurs</div></div>
+    <div class="stat"><div class="stat-num">3 ans</div><div class="stat-label">d'expérience</div></div>
+    <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Gratuit</div></div>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-wrap" id="ticker"></div>
+</div>
+
+<!-- ARTICLES PRINCIPAUX -->
+<section id="articles">
+  <div class="section-label"><h2>Articles à la une</h2></div>
+  <div class="grid grid-3">
+
+    <div class="card card-featured">
+      <div>
+        <div class="feat-badge">Article vedette</div>
+        <div class="card-tag">Analyse de marché</div>
+        <h3>Bitcoin en 2026 : faut-il encore investir ?</h3>
+        <p>Analyse complète du marché actuel, des halving cycles et des projections de prix. Les signaux haussiers et baissiers décryptés par nos experts. Tout ce que vous devez savoir avant de trader le BTC cette année.</p>
+        <div class="card-footer">
+          <span>CryptoPulse</span><span class="dot"></span><span>Mars 2026</span><span class="dot"></span><span>8 min de lecture</span>
+        </div>
+      </div>
+      <div>
+        <div class="mini-chart" id="chart1"></div>
+        <div class="chart-label">BTC — Prix simulé sur 20 semaines</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-tag">Guide débutant</div>
+      <h3>5 stratégies de trading crypto pour débutants</h3>
+      <p>Du HODLing au DCA en passant par le trading sur range — les stratégies essentielles pour commencer sans se ruiner.</p>
+      <div class="card-footer"><span>Débutant</span><span class="dot"></span><span>5 min</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-tag">Analyse technique</div>
+      <h3>Lire un graphique BTC : chandeliers japonais expliqués</h3>
+      <p>Doji, marteau, étoile du soir... Comprendre les patterns de bougies pour anticiper les mouvements de prix.</p>
+      <div class="card-footer"><span>Intermédiaire</span><span class="dot"></span><span>6 min</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-tag">Gestion du risque</div>
+      <h3>Comment ne pas tout perdre : gestion du risque en crypto</h3>
+      <p>Stop-loss, position sizing, ratio risque/récompense... Les règles fondamentales que tout trader doit maîtriser.</p>
+      <div class="card-footer"><span>Essentiel</span><span class="dot"></span><span>7 min</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- GUIDE DÉBUTANT -->
+<section id="debutant">
+  <div class="section-label"><h2>Guides pour débutants</h2></div>
+  <div class="grid grid-3">
+
+    <div class="card">
+      <div class="card-tag">Premier pas</div>
+      <h3>Comment acheter son premier Bitcoin en 2026</h3>
+      <p>Étape par étape : choisir une plateforme, créer un wallet, effectuer son premier achat en toute sécurité.</p>
+      <div class="card-footer"><span>Débutant</span><span class="dot"></span><span>4 min</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-tag">Sécurité</div>
+      <h3>Ne jamais perdre ses cryptos : guide de sécurité</h3>
+      <p>Cold wallet, 2FA, phrases secrètes... Comment protéger ses actifs numériques des hackers et arnaques.</p>
+      <div class="card-footer"><span>Débutant</span><span class="dot"></span><span>5 min</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-tag">Plateforme</div>
+      <h3>PrimeXBT : guide complet pour bien démarrer</h3>
+      <p>Comment s'inscrire, déposer des fonds, passer ses premières positions et utiliser l'effet de levier prudemment.</p>
+      <div class="card-footer"><span>Débutant</span><span class="dot"></span><span>6 min</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ANALYSE -->
+<section id="analyse">
+  <div class="section-label"><h2>Analyse & Marchés</h2></div>
+  <div class="grid grid-2">
+
+    <div class="card">
+      <div class="card-tag">Altcoins</div>
+      <h3>Top 5 des altcoins à surveiller ce trimestre</h3>
+      <p>Ethereum, Solana, XRP, BNB, DOGE — analyse technique et fondamentale des cryptos les plus prometteuses du moment.</p>
+      <div class="card-footer"><span>Avancé</span><span class="dot"></span><span>10 min</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-tag">Macro</div>
+      <h3>Taux d'intérêt et Bitcoin : quel impact en 2026 ?</h3>
+      <p>Comment les décisions des banques centrales influencent le prix du BTC et les marchés crypto en général.</p>
+      <div class="card-footer"><span>Intermédiaire</span><span class="dot"></span><span>8 min</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-tag">Forex</div>
+      <h3>Trader l'EUR/USD avec PrimeXBT : stratégie complète</h3>
+      <p>Le Forex pour les cryptotraders — paires majeures, horaires de trading, corrélation avec le BTC.</p>
+      <div class="card-footer"><span>Intermédiaire</span><span class="dot"></span><span>7 min</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-tag">DeFi</div>
+      <h3>DeFi en 2026 : opportunités et risques à connaître</h3>
+      <p>Liquidity pools, yield farming, staking — comprendre la finance décentralisée et ses rendements potentiels.</p>
+      <div class="card-footer"><span>Avancé</span><span class="dot"></span><span>9 min</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROMO PARRAINAGE -->
+<div class="promo-section" id="parrainage">
+  <h2>Trader via mon lien <span>PrimeXBT</span></h2>
+  <p>Plateforme rapide, fiable et accessible aux débutants comme aux pros. Profite des avantages exclusifs en t'inscrivant via mon lien de parrainage — totalement gratuit !</p>
+  <div class="pills">
+    <span class="pill">Bitcoin</span>
+    <span class="pill">Ethereum</span>
+    <span class="pill">Forex</span>
+    <span class="pill">Indices</span>
+    <span class="pill">Effet de levier</span>
+    <span class="pill">Interface pro</span>
+    <span class="pill">Support 24/7</span>
+  </div>
+  <a href="https://ref.primexbt.direct/161932" target="_blank" class="btn-primary" style="font-size:1rem;padding:0.9rem 2.5rem">S'inscrire maintenant — Gratuit</a>
+  <span class="reflink">Lien de parrainage : ref.primexbt.direct/161932</span>
+</div>
+
+<!-- NEWSLETTER -->
+<section>
+  <div class="newsletter">
+    <h3>Recois les analyses chaque semaine</h3>
+    <p>Inscris-toi à la newsletter et reçois nos analyses de marché, signaux de trading et guides exclusifs directement dans ta boîte mail.</p>
+    <div class="email-form">
+      <input type="email" placeholder="ton@email.com">
+      <button class="btn-primary" style="padding:0.65rem 1.5rem;white-space:nowrap">S'abonner</button>
+    </div>
+  </div>
+</section>
+
+<!-- DISCLAIMER -->
+<div class="disclaimer">
+  <strong>⚠ Avertissement risque :</strong> Le trading de cryptomonnaies et de Forex comporte des risques importants et peut entraîner la perte totale du capital investi. Les informations publiées sur CryptoPulse sont fournies à titre éducatif uniquement et ne constituent pas des conseils financiers ou d'investissement. Ne tradez jamais de l'argent que vous ne pouvez pas vous permettre de perdre. Le lien PrimeXBT est un lien affilié — je perçois une commission si vous vous inscrivez via ce lien.
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 <strong>CryptoPulse</strong> — Blog éducatif crypto & trading francophone</p>
+  <p style="margin-top:0.5rem">
+    <a href="#articles">Articles</a> · 
+    <a href="#debutant">Guides</a> · 
+    <a href="#analyse">Analyse</a> · 
+    <a href="https://ref.primexbt.direct/161932" target="_blank">PrimeXBT (affilié)</a>
+  </p>
+  <p style="margin-top:0.75rem;font-size:0.72rem">Ce site contient des liens affiliés. Les performances passées ne garantissent pas les résultats futurs.</p>
+</footer>
+
+<script>
+// TICKER
+const cryptos=[
+  {name:'BTC',price:'$87,420',change:'+2.4%',up:true},
+  {name:'ETH',price:'$3,210',change:'+1.8%',up:true},
+  {name:'SOL',price:'$162',change:'+3.1%',up:true},
+  {name:'BNB',price:'$580',change:'-0.5%',up:false},
+  {name:'XRP',price:'$0.58',change:'+0.9%',up:true},
+  {name:'DOGE',price:'$0.12',change:'-1.2%',up:false},
+  {name:'ADA',price:'$0.45',change:'+0.7%',up:true},
+  {name:'MATIC',price:'$0.88',change:'+1.5%',up:true},
+  {name:'EUR/USD',price:'1.082',change:'+0.3%',up:true},
+  {name:'GOLD',price:'$2,890',change:'+0.4%',up:true},
+];
+const ticker=document.getElementById('ticker');
+const items=[...cryptos,...cryptos];
+ticker.innerHTML=items.map(c=>`
+  <span class="tick">
+    <span class="tick-name">${c.name}</span>
+    <span class="tick-price">${c.price}</span>
+    <span class="${c.up?'up':'down'}">${c.change}</span>
+  </span>
+`).join('');
+
+// CHART
+const chart=document.getElementById('chart1');
+const heights=[40,55,42,68,58,80,65,90,72,100,85,115,95,128,105,140,118,150,130,160];
+chart.innerHTML=heights.map(h=>`<div class="bar" style="height:${h}px"></div>`).join('');
+
+// SCROLL ANIMATIONS
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.style.opacity='1';
+      e.target.style.transform='translateY(0)';
+      e.target.style.transition='opacity 0.6s ease, transform 0.6s ease';
+    }
+  });
+},{threshold:0.1});
+document.querySelectorAll('.card, .newsletter, .promo-section').forEach(el=>{
+  el.style.opacity='0';
+  el.style.transform='translateY(20px)';
+  observer.observe(el);
+});
+
+// NEWSLETTER BUTTON
+document.querySelector('.email-form button').addEventListener('click',()=>{
+  const input=document.querySelector('.email-form input');
+  if(input.value.includes('@')){
+    input.value='';
+    input.placeholder='Merci ! Vérifiez votre boîte mail.';
+    setTimeout(()=>{input.placeholder='ton@email.com'},3000);
+  } else {
+    input.style.borderColor='#ef4444';
+    setTimeout(()=>{input.style.borderColor=''},2000);
+  }
+});
+</script>
+</body>
+</html>
